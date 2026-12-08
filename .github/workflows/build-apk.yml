@@ -28,6 +28,31 @@ jobs:
           test -f settings.gradle.kts
           test -f app/build.gradle.kts
 
+      - name: Resolve KSP plugin directly from Maven Central
+        run: |
+          cat > settings.gradle.kts <<'EOF'
+          pluginManagement {
+              resolutionStrategy {
+                  eachPlugin {
+                      if (requested.id.id == "com.google.devtools.ksp") {
+                          useModule("com.google.devtools.ksp:symbol-processing-gradle-plugin:${requested.version}")
+                      }
+                  }
+              }
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories { google(); mavenCentral() }
+          }
+          rootProject.name = "ClipVault"
+          include(":app")
+          EOF
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:

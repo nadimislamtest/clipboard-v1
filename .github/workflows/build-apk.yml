@@ -27,6 +27,10 @@ jobs:
           cp -a extracted/ClipVault/. .
           test -f settings.gradle.kts
           test -f app/build.gradle.kts
+          mkdir -p app/src/main/java/com/shimul/clipvault/service app/src/main/java/com/shimul/clipvault/ui
+          cp patches/app/src/main/java/com/shimul/clipvault/service/NotificationHistoryService.kt app/src/main/java/com/shimul/clipvault/service/
+          cp patches/app/src/main/java/com/shimul/clipvault/ui/NotificationHistoryScreen.kt app/src/main/java/com/shimul/clipvault/ui/
+          python3 patches/apply.py
 
       - name: Fix Kotlin ContextWrapper override
         run: |

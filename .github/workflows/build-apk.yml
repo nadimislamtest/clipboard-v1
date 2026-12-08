@@ -28,6 +28,11 @@ jobs:
           test -f settings.gradle.kts
           test -f app/build.gradle.kts
 
+      - name: Fix Kotlin ContextWrapper override
+        run: |
+          sed -i 's/@Suppress("unused") fun getOpPackageName()/@Suppress("unused") override fun getOpPackageName()/' app/src/main/java/com/shimul/clipvault/shizuku/ClipboardUserService.kt
+          grep -n 'getOpPackageName' app/src/main/java/com/shimul/clipvault/shizuku/ClipboardUserService.kt
+
       - name: Resolve KSP plugin directly from Maven Central
         run: |
           cat > settings.gradle.kts <<'EOF'
